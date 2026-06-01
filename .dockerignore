@@ -1,0 +1,14 @@
+node_modules
+// npm-debug.log
+// .env
+// .env.*
+// !.env.example
+// .git
+// .gitignore
+// *.md
+// tests/
+// coverage/
+// .nyc_output/
+// Dockerfile
+// docker-compose*
+// .dockerignore

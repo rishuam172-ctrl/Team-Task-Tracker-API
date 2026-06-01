@@ -1,0 +1,26 @@
+{
+  "development": {
+    "username": "taskuser",
+    "password": "taskpassword",
+    "database": "task_tracker",
+    "host": "localhost",
+    "port": 5432,
+    "dialect": "postgres",
+    "migrationStorageTableName": "sequelize_meta"
+  },
+  "test": {
+    "username": "taskuser",
+    "password": "taskpassword",
+    "database": "task_tracker_test",
+    "host": "localhost",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "production": {
+    "use_env_variable": "DATABASE_URL",
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": { "require": true, "rejectUnauthorized": false }
+    }
+  }
+}
