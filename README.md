@@ -17,17 +17,83 @@
 ## Quick Start
 
 ```bash
-# 1. Clone and install
-cp .env.example .env   
+Setup & Run Instructions
+Prerequisites
 
-# 2. Start all services
-docker compose up -d
+Before running the project, ensure the following are installed:
 
-# 3. Run migrations + seed
+Docker Desktop (latest version)
+Docker Compose
+Node.js 18+ (for local development)
+Git
+
+Verify installation:
+
+docker --version
+docker compose version
+node -v
+npm -v
+Clone Repository
+git clone [<repository-url>](https://github.com/rishuam172-ctrl/Team-Task-Tracker-API.git)
+cd team-task-tracker-api
+Configure Environment Variables
+
+Copy the example environment file:
+
+cp .env.example .env
+
+Update the required secrets:
+
+JWT_ACCESS_SECRET=your_access_secret
+JWT_REFRESH_SECRET=your_refresh_secret
+Running with Docker (Recommended)
+Start Services
+docker compose up -d --build
+
+This starts:
+
+Node.js API
+PostgreSQL
+Redis
+Check Running Containers
+docker ps
+Run Database Migrations
 docker compose run --rm migrate
-
-# 4. Hit the API
+Seed Demo Data
+docker compose run --rm seed
+Verify API Health
 curl http://localhost:3000/api/health
+
+Expected response:
+
+{
+  "status": "ok",
+  "message": "Task Tracker API is running"
+}
+Local Development Setup
+Install Dependencies
+npm install
+Configure Local Services
+
+Make sure PostgreSQL and Redis are running locally.
+
+Update .env:
+
+DB_HOST=localhost
+REDIS_HOST=localhost
+Run Migrations
+npm run migrate
+Start Development Server
+npm start
+
+The API will be available at:
+
+http://localhost:3000
+
+
+
+
+
 ```
 
 **Demo credentials (after seed):**
